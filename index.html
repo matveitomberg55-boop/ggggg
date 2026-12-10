@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11110f">
+  <title>PIFF PUFF — заказ</title>
+  <style>
+    :root{--bg:#11110f;--panel:#1b1b18;--panel2:#24241f;--text:#f4f1e9;--muted:#a5a398;--line:#34342d;--lime:#d7ff62;--blue:#279bd5}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;color:inherit;border:0}#app{max-width:480px;margin:auto;min-height:100vh;padding:0 18px 105px}.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:20px;font-weight:850;letter-spacing:-.05em}.brand span{color:var(--lime)}.status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--lime)}.hero{padding:24px 0 17px}.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:750}.hero h1{font-size:36px;line-height:1;letter-spacing:-.06em;margin:9px 0}.hero p{font-size:14px;line-height:1.5;color:var(--muted);margin:0}.token-card{border:1px solid #40472b;background:linear-gradient(125deg,#272c1a,#1d2018 70%);border-radius:20px;padding:15px 16px;margin:5px 0 23px;display:flex;justify-content:space-between;align-items:center}.token-number{font-size:24px;font-weight:850;letter-spacing:-.04em}.token-number small{font-size:11px;color:var(--lime);letter-spacing:.04em}.token-sub{font-size:11px;color:var(--muted);margin-top:4px}.token-mark{font-size:27px;color:var(--lime)}.progress{display:flex;gap:5px;margin-top:10px}.progress i{height:4px;border-radius:9px;flex:1;background:#45463e}.progress i.on{background:var(--lime)}.section-title{font-size:17px;margin:0 0 12px;letter-spacing:-.03em}.product{border:1px solid var(--line);background:var(--panel);border-radius:22px;overflow:hidden}.product-info{padding:16px}.product-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.product-name{font-size:20px;font-weight:800}.product-description{font-size:12px;color:var(--muted);margin-top:4px}.price{font-size:17px;font-weight:800;white-space:nowrap}.label{display:block;font-size:12px;font-weight:750;margin:18px 0 9px}.flavors{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.flavor{min-height:42px;padding:7px;border:1px solid var(--line);border-radius:12px;background:#131310;color:var(--muted);font-size:11px;font-weight:750}.flavor.active{background:var(--lime);border-color:var(--lime);color:#17180f}.quantity{display:flex;align-items:center;gap:15px}.qty-button{width:38px;height:38px;border-radius:12px;background:var(--panel2);font-size:22px}.qty-value{font-size:16px;font-weight:800;min-width:18px;text-align:center}.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:17px}.subtotal{font-size:13px;color:var(--muted)}.subtotal strong{color:var(--text);font-size:17px}.cartbar{position:fixed;z-index:2;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);padding:11px 18px calc(11px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#11110f 20%)}.primary{width:100%;min-height:53px;background:var(--lime);color:#17180f;border-radius:16px;font-weight:850;padding:0 17px;display:flex;justify-content:space-between;align-items:center}.primary.center{justify-content:center}.primary:disabled{opacity:.45;cursor:default}.overlay{position:fixed;z-index:5;inset:0;background:#000b;display:flex;align-items:flex-end;justify-content:center;padding:14px}.sheet{width:min(480px,100%);max-height:92vh;overflow:auto;background:#1b1b18;border:1px solid var(--line);border-radius:25px 25px 20px 20px;padding:22px 18px calc(20px + env(safe-area-inset-bottom));animation:up .18s ease-out}@keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}.sheet h2{font-size:23px;letter-spacing:-.04em;margin:0}.intro{font-size:13px;line-height:1.5;color:var(--muted);margin:7px 0 0}.close{background:var(--panel2);border-radius:50%;width:32px;height:32px;font-size:19px;color:var(--muted)}.field{width:100%;border:1px solid var(--line);border-radius:13px;background:#131310;color:var(--text);padding:13px 14px;outline:none}.field:focus{border-color:#a9c849}.field::placeholder{color:#77776f}.city{background:#25271f;color:var(--lime);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:750}.times{display:grid;grid-template-columns:1fr 1fr;gap:8px}.time-option{padding:12px 6px;border:1px solid var(--line);border-radius:12px;background:#131310;color:var(--muted);font-size:12px}.time-option.active{border-color:var(--lime);color:var(--lime);background:#25291b}.summary{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin:17px 0;color:var(--muted);font-size:13px}.summary-row{display:flex;justify-content:space-between;gap:10px;margin:7px 0}.summary strong{color:var(--text)}.redeem{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:14px;font-size:12px;line-height:1.4;color:var(--muted)}.redeem input{accent-color:var(--lime);margin-top:2px}.fineprint{font-size:10px;color:var(--muted);line-height:1.45;margin:12px 2px 0}.secondary{background:transparent;border:1px solid var(--line);border-radius:15px;min-height:49px;color:var(--muted);font-weight:700}.confirmation{text-align:center;padding:14px 4px 4px}.check{margin:0 auto 15px;width:62px;height:62px;border-radius:50%;background:#29301c;color:var(--lime);display:grid;place-items:center;font-size:31px}.confirm-number{color:var(--muted);font-size:12px;margin:8px 0 18px}.confirm-card{background:var(--panel2);border-radius:16px;text-align:left;padding:14px;margin:15px 0 18px;font-size:13px;line-height:1.7}.courier{display:block;text-decoration:none;text-align:center;background:var(--blue);color:#fff;padding:14px;border-radius:14px;font-weight:750;margin-bottom:10px}.error{color:#ff8989;font-size:12px;margin:10px 2px}.toast{position:fixed;z-index:8;bottom:90px;left:50%;transform:translateX(-50%);background:#f4f1e9;color:#17180f;padding:11px 15px;border-radius:12px;font-weight:700;font-size:12px;max-width:90vw}.hidden{display:none!important}@media(max-width:360px){#app{padding-left:14px;padding-right:14px}}
+    .product-art{display:block;width:100%;height:auto}
+  </style>
+  <style>
+    .bundle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.bundle-card{min-height:108px;text-align:left;position:relative;padding:12px 10px;border:1px solid var(--line);border-radius:16px;background:#151512;color:var(--text);transition:.16s}.bundle-card.active{border:1.5px solid var(--lime);background:linear-gradient(145deg,#292f1b,#1d2018);box-shadow:0 0 0 2px #d7ff6216}.bundle-count{font-size:12px;color:var(--muted)}.bundle-price{font-size:20px;font-weight:850;letter-spacing:-.04em;margin-top:7px}.bundle-unit{font-size:10px;color:var(--muted);margin-top:2px}.bundle-tag{display:inline-block;margin-top:8px;padding:4px 6px;border-radius:20px;background:#d7ff6218;color:var(--lime);font-size:9px;font-weight:800}.bundle-tag.best{position:absolute;top:-9px;right:5px;background:var(--lime);color:#17180f}.flavor-picks{display:grid;gap:10px}.flavor-row{padding:11px;border:1px solid var(--line);border-radius:15px;background:#151512}.flavor-caption{font-size:11px;color:var(--muted);margin-bottom:8px}.delivery-zone{display:flex;gap:10px;align-items:center;border:1px solid #42482d;background:#22261a;border-radius:15px;padding:12px;margin-top:14px}.delivery-pin{width:30px;height:30px;border-radius:10px;background:#d7ff6218;color:var(--lime);display:grid;place-items:center;flex:none}.delivery-zone strong{display:block;font-size:12px}.delivery-zone span{display:block;margin-top:3px;color:var(--muted);font-size:10px}.shipping-note{text-align:center;color:var(--muted);font-size:10px;line-height:1.4;padding:0 4px 8px}.brandline{display:flex;align-items:center;gap:8px}.hero-badge{border:1px solid #40472b;color:var(--lime);border-radius:99px;padding:6px 9px;font-size:10px;font-weight:700}.cartbar{padding-top:16px}.hero p{max-width:355px}
+    .product-art{display:block;width:100%;height:auto}
+  </style>
+  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+</head>
+<body>
+  <main id="app">
+    <header class="topbar"><div class="brand">PIFF <span>PUFF</span></div><div class="status"><i class="dot"></i> Таллинн</div></header>
+    <section class="hero"><h1>Выбирай вкус.<br>Мы привезём.</h1><p>Выбери набор, укажи адрес и удобное время доставки.</p></section>
+    <section class="token-card"><div><div class="token-number"><span id="tokenCount">0</span> <small>БАЛЛОВ</small></div><div class="token-sub" id="tokenHint">3 балла за штуку · 9 баллов = 1 штука бесплатно</div><div class="progress" id="tokenProgress"></div></div><div class="token-mark">✳</div></section>
+    <section>
+      <article class="product">
+        <img class="product-art" src="elfbar-duke-30000.png" width="1254" height="1254" alt="Elfbar Duke 30000">
+        <div class="product-info">
+          <div class="product-head"><div><div class="product-name">Elfbar Duke 30000</div></div><div class="price">15 € <small style="font-size:10px;color:var(--muted)">/ шт.</small></div></div>
+          <span class="label">Выбери набор</span><div class="bundle-grid" id="bundles"></div>
+          <div id="flavorPicks" class="flavor-picks" style="margin-top:17px"></div>
+          <div class="delivery-zone"><div class="delivery-pin">⌖</div><div><strong>Mustamäe Keskus</strong><span>Доставка бесплатно</span></div></div>
+          <div class="product-bottom"><span class="subtotal">Сумма набора</span><strong id="subtotal">15 €</strong></div>
+        </div>
+      </article>
+    </section>
+  <div class="cartbar"><div class="shipping-note">В Mustamäe Keskus доставка бесплатная. В другие районы цену доставки подтвердим перед заказом.</div><button class="primary" id="checkout"><span>Перейти к адресу и времени</span><span id="buttonTotal">15 €　→</span></button></div>
+  </main>
+  <div id="modalRoot"></div><div id="toastRoot"></div>
+<script>
+  const BUNDLES={1:{price:1500,tag:'ОДНА ШТУКА'},2:{price:2700,tag:'ВЫГОДА 3 €'},3:{price:4000,tag:'ВЫГОДА 5 €'}};
+  const FLAVORS={"6":"Sour Grape Ice","7":"Sour Apple Ice","8":"Lemon Lime","9":"Cherry Burst","10":"Blue Razz Ice"};
+  const DEFAULT_FLAVOR=6;
+  const TIMES=['Как можно скорее','12:00–14:00','14:00–16:00','16:00–18:00','18:00–20:00','20:00–22:00'];
+  const state={bundle:1,flavors:[DEFAULT_FLAVOR],tokens:0,time:TIMES[0],config:{courierUsername:'your_courier'}};
+  const el=id=>document.getElementById(id),tg=window.Telegram?.WebApp;
+  if(tg){tg.ready();tg.expand();tg.setHeaderColor('#11110f');tg.setBackgroundColor('#11110f')}
+  const demoId=localStorage.getItem('lemonadeUserId')||(crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(36).slice(2)}`);localStorage.setItem('lemonadeUserId',demoId);
+  const initData=tg?.initData||'';
+  function headers(){return {'Content-Type':'application/json','X-Telegram-Init-Data':initData,'X-Demo-Id':demoId}}
+  async function api(path,options={}){const response=await fetch(path,{...options,headers:{...headers(),...(options.headers||{})}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Не удалось выполнить запрос');return data}
+  function money(cents){return `${(cents/100).toFixed(2).replace(/\.00$/,'')} €`}
+  function render(){
+    el('bundles').innerHTML=Object.entries(BUNDLES).map(([count,bundle])=>`<button class="bundle-card ${state.bundle===Number(count)?'active':''}" data-bundle="${count}">${Number(count)===3?'<span class="bundle-tag best">ПОПУЛЯРНЫЙ</span>':''}<div class="bundle-count">${count} ${count==='1'?'штука':'штуки'}</div><div class="bundle-price">${money(bundle.price)}</div><div class="bundle-unit">${money(Math.round(bundle.price/Number(count)))} / шт.</div><span class="bundle-tag">${bundle.tag}</span></button>`).join('');
+    document.querySelectorAll('[data-bundle]').forEach(b=>b.onclick=()=>{state.bundle=Number(b.dataset.bundle);state.flavors=Array.from({length:state.bundle},(_,i)=>state.flavors[i]||DEFAULT_FLAVOR);render()});
+    el('flavorPicks').innerHTML=state.flavors.map((flavor,i)=>`<div class="flavor-row"><div class="flavor-caption">Вкус · штука ${i+1}</div><div class="flavors">${Object.entries(FLAVORS).map(([n,name])=>`<button class="flavor ${flavor===Number(n)?'active':''}" data-item="${i}" data-flavor="${n}">${name}</button>`).join('')}</div></div>`).join('');
+    document.querySelectorAll('[data-item][data-flavor]').forEach(b=>b.onclick=()=>{state.flavors[Number(b.dataset.item)]=Number(b.dataset.flavor);render()});
+    const total=BUNDLES[state.bundle].price;el('subtotal').textContent=money(total);el('buttonTotal').textContent=`${money(total)}　→`;
+    el('tokenCount').textContent=state.tokens;const remaining=state.tokens%9;el('tokenHint').textContent=state.tokens>=9?'Можно получить товар бесплатно за 9 баллов':`Ещё ${9-remaining} до бесплатного товара`;
+    el('tokenProgress').innerHTML=Array.from({length:9},(_,i)=>`<i class="${i<remaining?'on':''}"></i>`).join('');
+  }
+  function showModal(html){el('modalRoot').innerHTML=`<div class="overlay" id="overlay"><section class="sheet">${html}</section></div>`;el('overlay').onclick=e=>{if(e.target.id==='overlay')closeModal()};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal)}
+  function closeModal(){el('modalRoot').innerHTML=''}
+  el('checkout').onclick=openCheckout;
+  function openCheckout(){
+    state.time=TIMES[0];
+    showModal(`<div class="sheet-head"><div><h2>Оформление заказа</h2><p class="intro">Проверь набор и укажи адрес и удобное время.</p></div><button class="close" data-close aria-label="Закрыть">×</button></div>
+      <div class="summary"><div class="summary-row"><span>Elfbar Duke 30000 · набор ${state.bundle} шт.</span><strong>${money(BUNDLES[state.bundle].price)}</strong></div><div class="summary-row"><span>Вкусы по порядку</span><strong>${state.flavors.map(f=>FLAVORS[f]).join(' · ')}</strong></div></div>
+      <span class="label">Город</span><div class="city">Таллинн</div>
+      <div class="delivery-zone"><div class="delivery-pin">⌖</div><div><strong>Mustamäe Keskus</strong><span>Доставка бесплатно</span></div></div>
+      <label class="label" for="address">Адрес или ориентир</label><input class="field" id="address" required maxlength="500" placeholder="Район, улица или ориентир"><p class="fineprint">Укажи адрес, необходимый для доставки. В других районах цену подтвердим до принятия заказа.</p>
+      <span class="label">Возможное время</span><div class="times">${TIMES.map((t,i)=>`<button type="button" class="time-option ${i===0?'active':''}" data-time="${t}">${t}</button>`).join('')}</div>
+      ${state.tokens>=9?`<label class="redeem"><input type="checkbox" id="redeem"><span>Списать 9 баллов — 1 штука бесплатно</span></label>`:''}
+      <div class="summary" id="checkoutSummary"></div><div id="formError" class="error hidden"></div>
+      <button class="primary center" id="confirmOrder">Отправить заказ</button><p class="fineprint">Оплата и стоимость доставки подтвердятся после проверки заказа.</p>`);
+    document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{state.time=b.dataset.time;document.querySelectorAll('[data-time]').forEach(x=>x.classList.toggle('active',x===b));updateSummary()});
+    if(el('redeem'))el('redeem').onchange=updateSummary;
+    updateSummary();el('confirmOrder').onclick=submitOrder;
+  }
+  function updateSummary(){const redeem=!!el('redeem')?.checked;const paid=state.bundle-(redeem?1:0);const amount=BUNDLES[state.bundle].price-(redeem?BUNDLES[1].price:0);const earned=paid*3;el('checkoutSummary').innerHTML=`<div class="summary-row"><span>К оплате</span><strong>${money(amount)}</strong></div>${redeem?'<div class="summary-row"><span>Списываем</span><strong>9 баллов</strong></div>':''}<div class="summary-row"><span>Начислим за заказ</span><strong style="color:var(--lime)">+${earned} баллов</strong></div>`}
+  async function submitOrder(){
+    const address=el('address').value.trim(),redeem=!!el('redeem')?.checked,error=el('formError');error.classList.add('hidden');
+    if(address.length<4){error.textContent='Укажи адрес или ориентир (не менее 4 символов).';error.classList.remove('hidden');return}
+    const button=el('confirmOrder');button.disabled=true;button.textContent='Отправляем заказ…';
+    try{const result=await api('/api/orders',{method:'POST',body:JSON.stringify({bundle:state.bundle,flavors:state.flavors,address,deliveryTime:state.time,redeem,initData,demoId})});state.tokens=result.tokens;render();showConfirmation(result,address,redeem)}catch(e){error.textContent=e.message||'Сервер недоступен. Заказ не отправлен.';error.classList.remove('hidden');button.disabled=false;button.textContent='Отправить заказ'}
+  }
+  function showConfirmation(result,address,redeem){
+    const username=String(state.config.courierUsername||'your_courier').replace(/^@/,'');const courierUrl=`https://t.me/${encodeURIComponent(username)}`;
+    showModal(`<div class="confirmation"><div class="check">✓</div><h2>Заявка отправлена</h2><div class="confirm-number">Номер заявки ${result.orderId}</div><div class="confirm-card"><strong>Товар:</strong> Elfbar Duke 30000 · набор ${state.bundle} шт.<br><strong>Вкусы:</strong> ${state.flavors.map(f=>FLAVORS[f]).join(' · ')}<br><strong>Город:</strong> Таллинн<br><strong>Адрес / ориентир:</strong> ${escapeHtml(address)}<br><strong>Время:</strong> ${escapeHtml(state.time)}<br><strong>К оплате:</strong> ${money(result.totalCents)}<br><strong>Доставка:</strong> Mustamäe Keskus — бесплатно; цену в другие районы подтвердим<br>${redeem?'<strong>Списано:</strong> 9 баллов<br>':''}<strong>Начислим после доставки:</strong> ${result.tokensEarned} баллов<br><strong>Баланс сейчас:</strong> ${result.tokens} баллов</div><a class="courier" href="${courierUrl}" target="_blank" rel="noopener noreferrer">Связаться по заказу ↗</a><button class="secondary" id="done" style="width:100%;margin-top:9px">Вернуться в магазин</button></div>`);el('done').onclick=()=>{closeModal();render()}
+  }
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  let toastTimer;function showToast(message){el('toastRoot').innerHTML=`<div class="toast">${escapeHtml(message)}</div>`;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el('toastRoot').innerHTML='',3000)}
+  async function start(){render();try{state.config=await api('/api/config');const me=await api('/api/me');state.tokens=me.tokens;render()}catch(e){showToast(e.message||'Не удалось подключиться к серверу') }}
+  start();
+</script>
+</body>
+</html>
